@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Icon from "./Icon";
 import { company, nav } from "@/lib/site";
 
@@ -18,9 +19,8 @@ export default function Header({ home = true }: { home?: boolean }) {
     <>
       <header className="fixed inset-x-0 top-0 z-50 h-[var(--header-h)] border-b border-line bg-white">
         <div className="mx-auto flex h-full max-w-container items-center justify-between px-5 md:px-10">
-          <a href={`${base}#top`} className="flex items-baseline gap-2 text-ink" aria-label="제이피 디자인 처음으로">
-            <span className="text-[20px] md:text-[22px] font-extrabold tracking-[-0.03em]">제이피 디자인</span>
-            <span className="hidden sm:inline text-[12px] font-medium tracking-[0.12em] text-sub">JP DESIGN</span>
+          <a href={`${base}#top`} className="flex items-center" aria-label="제이피 디자인 처음으로">
+            <Image src="/logo.png" alt="제이피 디자인 JP DESIGN" width={241} height={60} priority className="h-[34px] md:h-[40px] w-auto" />
           </a>
 
           <nav aria-label="주 메뉴" className="hidden lg:flex items-center gap-9 text-[15px] font-medium text-ink">
@@ -65,7 +65,7 @@ export default function Header({ home = true }: { home?: boolean }) {
         aria-hidden={!open}
       >
         <div className="flex h-[var(--header-h)] items-center justify-between px-5 md:px-10 border-b border-white/10">
-          <span className="text-[20px] font-extrabold tracking-[-0.03em]">제이피 디자인</span>
+          <Image src="/logo-white.png" alt="제이피 디자인 JP DESIGN" width={241} height={60} className="h-[34px] w-auto" />
           <button type="button" onClick={() => setOpen(false)} className="-mr-2 inline-flex h-12 w-12 items-center justify-center" aria-label="메뉴 닫기" tabIndex={open ? 0 : -1}>
             <Icon name="x" size={24} />
           </button>

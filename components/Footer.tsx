@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { company, nav } from "@/lib/site";
 
 export default function Footer({ home = true }: { home?: boolean }) {
@@ -6,8 +7,8 @@ export default function Footer({ home = true }: { home?: boolean }) {
     <footer className="bg-ink text-[#B9C3CA] pb-[88px] md:pb-0">
       <div className="mx-auto max-w-container px-5 md:px-10 py-10 md:py-12">
         <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between border-b border-white/10 pb-6">
-          <a href={`${base}#top`} className="text-[20px] font-extrabold tracking-[-0.03em] text-white">
-            제이피 디자인
+          <a href={`${base}#top`} className="inline-flex" aria-label="제이피 디자인 처음으로">
+            <Image src="/logo-white.png" alt="제이피 디자인 JP DESIGN" width={241} height={60} className="h-[40px] w-auto" />
           </a>
           <nav aria-label="하단 메뉴" className="flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
             {nav.map((n) => (
