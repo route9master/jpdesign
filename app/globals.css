@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --header-h: 72px;
+  color-scheme: light;
+}
+@media (max-width: 767px) {
+  :root { --header-h: 60px; }
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+body {
+  @apply bg-white text-body font-sans antialiased;
+  word-break: keep-all;
+  letter-spacing: -0.01em;
+}
+ul, ol { list-style: none; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* 시그니처: 도면 치수선 (양끝 눈금 + 가는 선) */
+.dim {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 9px;
+  border-left: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  opacity: 0.55;
+}
+.dim::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 1px;
+  background: currentColor;
+}
+
+.section { padding-top: 115px; padding-bottom: 115px; }
+@media (max-width: 767px) {
+  .section { padding-top: 80px; padding-bottom: 80px; }
+}
+
+.rv { opacity: 0; transform: translateY(20px); transition: opacity .6s cubic-bezier(.2,.8,.2,1), transform .6s cubic-bezier(.2,.8,.2,1); }
+.rv.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .rv { opacity: 1; transform: none; }
+}
