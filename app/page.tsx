@@ -172,6 +172,10 @@ export default function Home() {
                   <Icon name="phone" size={30} className="text-accent" />
                   {company.phone}
                 </a>
+                <p className="mt-4 text-[14px] font-semibold text-white/60">{company.branch.name}</p>
+                <a href={`tel:${company.branch.tel}`} className="mt-1 inline-flex items-center text-[24px] md:text-[28px] font-bold tracking-[-0.02em] text-white hover:text-accent tnum">
+                  {company.branch.phone}
+                </a>
                 <p className="mt-6 flex items-start gap-2.5 text-[15px] leading-[1.7] text-white/70">
                   <Icon name="wallet" size={18} className="mt-1 text-accent" />
                   <span>
@@ -200,9 +204,13 @@ export default function Home() {
                 </div>
                 <div className="grid grid-cols-[88px_1fr] gap-4 border-b border-line py-5">
                   <dt className="text-[15px] font-semibold text-sub">전화</dt>
-                  <dd>
+                  <dd className="flex flex-col gap-1.5">
                     <a href={`tel:${company.tel}`} className="text-[17px] font-semibold text-ink hover:text-primary tnum">
                       {company.phone}
+                    </a>
+                    <a href={`tel:${company.branch.tel}`} className="text-[17px] font-semibold text-ink hover:text-primary tnum">
+                      <span className="mr-2 text-[15px] font-medium text-sub">{company.branch.name}</span>
+                      {company.branch.phone}
                     </a>
                   </dd>
                 </div>

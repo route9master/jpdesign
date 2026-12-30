@@ -9,6 +9,7 @@ export const company = {
   bizNo: "719-08-01486",
   bank: "신한은행 110-182-918177",
   bankHolder: "박진호",
+  branch: { name: "포항지점", phone: "054-248-0097", tel: "0542480097" },
 };
 
 export const nav = [

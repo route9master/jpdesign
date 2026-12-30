@@ -33,6 +33,8 @@ export default function Footer({ home = true }: { home?: boolean }) {
           <br className="hidden md:block" />
           <span className="md:hidden mx-2 text-white/25">|</span>
           <span className="whitespace-nowrap">고객센터 <a href={`tel:${company.tel}`} className="tnum text-white">{company.phone}</a></span>
+          <span className="mx-2 text-white/25">|</span>
+          <span className="whitespace-nowrap">{company.branch.name} <a href={`tel:${company.branch.tel}`} className="tnum text-white">{company.branch.phone}</a></span>
           <span className="mx-2 text-white/25">|</span><span className="whitespace-nowrap">무통장입금 <span className="tnum">{company.bank}</span></span> (예금주 {company.bankHolder})
           <span className="mx-2 text-white/25">|</span>Copyright {company.name}. All rights reserved.
         </p>
